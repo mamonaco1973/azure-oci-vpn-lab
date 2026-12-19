@@ -321,9 +321,7 @@ when you are done.
   when either line is `Connected`.
 * **Teardown is about 13 minutes, and the gateway is most of it.** Two
   recorded runs took 12m36s and 12m37s for all 34 resources; deleting the
-  Azure VPN gateway took 9m43s both times. Right after a destroy, Azure's
-  tag search can still list the deleted VM's OS disk for a minute or so;
-  the resource group is already gone, so it is index lag, not a leftover.
+  Azure VPN gateway took 9m43s both times.
 * **Azure locks the VNet while the gateway deploys.** A NIC or NSG change
   started alongside it waits the full 20+ minutes, so the VM side is built
   first (phase 1) and the gateway after it.
