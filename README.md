@@ -253,7 +253,8 @@ minutes, and Azure caught up a minute or two later.
 ```
 
 One `terraform destroy` removes everything on both clouds, in about 13
-minutes (12m36s in testing; the Azure gateway is most of it). The script then
+minutes (12m36s and 12m37s in testing; the Azure gateway is most of it).
+The script then
 checks that nothing named `azure-oci-vpn` is left: the resource group on
 Azure (everything Azure lives in it); the VM, IPSec connections, CPE
 objects, DRG, VCN and bastion on OCI.
@@ -318,6 +319,11 @@ when you are done.
   `Connected` from the paired instance, `Connecting` from the other one,
   which has no tunnel to that headend. `validate.sh` counts a peer as up
   when either line is `Connected`.
+* **Teardown is about 13 minutes, and the gateway is most of it.** Two
+  recorded runs took 12m36s and 12m37s for all 34 resources; deleting the
+  Azure VPN gateway took 9m43s both times. Right after a destroy, Azure's
+  tag search can still list the deleted VM's OS disk for a minute or so;
+  the resource group is already gone, so it is index lag, not a leftover.
 * **Azure locks the VNet while the gateway deploys.** A NIC or NSG change
   started alongside it waits the full 20+ minutes, so the VM side is built
   first (phase 1) and the gateway after it.
